@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: url('https://i.gyazo.com/thumb/1000/7a8fbadc48d0ac475755dc7929ea003b-png.jpg') no-repeat center center fixed;
+  background-size: cover;
+  animation: driftZoom 60s infinite linear;
+}
+
+@keyframes driftZoom {
+  0% {
+    background-position: center center;
+    background-size: 100%;
+  }
+  50% {
+    background-position: center 48%;
+    background-size: 105%;
+  }
+  100% {
+    background-position: center center;
+    background-size: 100%;
+  }
+}
+
+.particle-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: url('images/particles.png') repeat;
+  animation: floatParticles 120s linear infinite;
+  opacity: 0.2;
+}
+
+@keyframes floatParticles {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}
+
+
+#world-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#world-map {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+#login-gate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 20, 0.8);
+  padding: 2rem;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  text-align: center;
+}
+
+#login-form input {
+  display: block;
+  margin: 0.5rem auto;
+  padding: 0.5rem;
+  width: 80%;
+  background: #111;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+#login-form button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #444;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+
+.login-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 40, 0.7);
+  border: 2px solid rgba(100, 200, 255, 0.5);
+  border-radius: 12px;
+  padding: 30px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+  backdrop-filter: blur(6px);
+  animation: shimmer 6s infinite linear;
+}
+
+.login-container h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  color: #cceeff;
+  margin-bottom: 10px;
+}
+
+.login-container p {
+  font-size: 14px;
+  color: #aaddff;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  box-shadow: 0 0 8px rgba(100, 200, 255, 0.2);
+}
+
+.login-container input::placeholder {
+  color: #bbddff;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #66ccff, #99ffff);
+  color: #001122;
+  font-weight: bold;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.login-container button:hover {
+  box-shadow: 0 0 12px #66ccff;
+}
+
+/* ✨ Shimmer animation */
+@keyframes shimmer {
+  0% {
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(150, 250, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+  }
+}
+
+
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-buttons button {
+  background-color: #444;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  transition: background 0.3s;
+}
+
+.tab-buttons button:hover {
+  background-color: #666;
+}
+
+.tab-content {
+  display: block;
+}
+
+.tab-content.hidden {
+  display: none;
+}
+
+.zone {
+  width: 200px;
+  height: 100px;
+  margin: 20px;
+  text-align: center;
+  line-height: 100px;
+  font-weight: bold;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.locked {
+  background-color: #333;
+  color: #777;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.available {
+  background-color: #4a8;
+  color: #fff;
+  box-shadow: 0 0 10px #4a8;
+}

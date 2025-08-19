@@ -1,0 +1,354 @@
+<!-- Magical Video Background -->
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/Ug_pv5-r1js?autoplay=1&controls=0&loop=1&playlist=Ug_pv5-r1js&mute=0" 
+  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen 
+  style="position:fixed; right:0; bottom:0; min-width:100%; min-height:100%; z-index:-1;">
+</iframe>
+
+<!-- Styles -->
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cinzel', serif;
+    overflow-x: hidden;
+  }
+
+  .rune-text {
+    opacity: 1;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+  }
+
+  .ritual-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    background: linear-gradient(to right, #d4b483, #fceabb);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 230, 180, 0.6);
+    transition: transform 0.2s ease;
+    z-index: 100;
+    position: relative;
+  }
+
+  .ritual-button:hover {
+    transform: scale(1.05);
+  }
+
+  .question {
+    display: none;
+    margin-top: 20px;
+    color: #fff;
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+    pointer-events: none;
+  }
+
+  .question.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .question.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+
+  .question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+
+  .back-button {
+    margin-top: 10px;
+    font-size: 14px;
+    background: none;
+    border: none;
+    color: #fceabb;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  #progressBar {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-top: 20px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  #progressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #d4b483, #fceabb);
+    transition: width 0.5s ease;
+  }
+
+  #tagResults {
+    display: none;
+    margin-top: 30px;
+    color: #fff;
+    font-size: 16px;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+  }
+
+  #studentName {
+    margin-top: 20px;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    width: 80%;
+    max-width: 300px;
+    display: none;
+  }
+
+  #submitName {
+    display: none;
+    margin-top: 10px;
+  }
+
+  .placement-title {
+    font-size: 32px;
+    color: #fceabb;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    margin-bottom: 10px;
+  }
+</style>
+<head>
+<!-- Firebase Core -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+
+<!-- Scroll Ribbon -->
+<div id="scrollRibbon" style="
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:1000px;
+  background:rgba(0, 0, 0, 0.4);
+  padding:20px 30px;
+  border-radius:30px;
+  font-family:'Cinzel', serif;
+  box-shadow:0 0 30px rgba(255, 230, 180, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  border:4px solid #d4b483;
+  z-index:10;
+  backdrop-filter:blur(6px);
+  text-align:center;
+">
+
+  <div class="placement-title">🧭 Placement Test</div>
+  <div class="rune-text">📜 Begin your calibration ritual. Answer each question to attune your character to its destined zone.</div>
+  <button class="ritual-button" onclick="showQuestion(1)">Begin Ritual</button>
+  <div id="progressBar"><div id="progressFill"></div></div>
+
+  <!-- Questions -->
+  <div id="question1" class="question">
+    <p>🌒 What draws you into a scene emotionally?</p>
+    <label><input type="radio" name="q1" value="Dominant" onchange="nextQuestion(2)"> Power dynamics and control</label>
+    <label><input type="radio" name="q1" value="Healing" onchange="nextQuestion(2)"> Emotional growth and vulnerability</label>
+    <label><input type="radio" name="q1" value="Magical" onchange="nextQuestion(2)"> Wonder, mystery, and enchantment</label>
+    <label><input type="radio" name="q1" value="Horror" onchange="nextQuestion(2)"> Tension, fear, and psychological depth</label>
+  </div>
+
+  <div id="question2" class="question">
+    <p>🌕 What kind of perspective do you enjoy writing from?</p>
+    <label><input type="radio" name="q2" value="Female Pov" onchange="nextQuestion(3)"> A feminine lens</label>
+    <label><input type="radio" name="q2" value="Male Pov" onchange="nextQuestion(3)"> A masculine lens</label>
+    <label><input type="radio" name="q2" value="Any Pov" onchange="nextQuestion(3)"> Any POV depending on the story</label>
+    <label><input type="radio" name="q2" value="Genderless" onchange="nextQuestion(3)"> Genderless or abstract POV</label>
+    <button class="back-button" onclick="goBack(2)">← Go Back</button>
+  </div>
+
+  <div id="question3" class="question">
+    <p>🌑 What kind of world makes you want to explore?</p>
+    <label><input type="radio" name="q3" value="Fantasy" onchange="nextQuestion(4)"> Magical realms and ancient lore</label>
+    <label><input type="radio" name="q3" value="Sci-Fi" onchange="nextQuestion(4)"> Futuristic tech and alien cultures</label>
+    <label><input type="radio" name="q3" value="Fairytale" onchange="nextQuestion(4)"> Whimsy, innocence, and surreal charm</label>
+    <label><input type="radio" name="q3" value="Historical" onchange="nextQuestion(4)"> Real-world echoes and period drama</label>
+    <button class="back-button" onclick="goBack(3)">← Go Back</button>
+  </div>
+
+  <div id="question4" class="question">
+    <p>🌘 What kind of edge or intimacy themes intrigue you?</p>
+    <label><input type="radio" name="q4" value="BDSM" onchange="nextQuestion(5)"> Power exchange and structure</label>
+    <label><input type="radio" name="q4" value="CNC" onchange="nextQuestion(5)"> Fantasy tension and taboo</label>
+    <label><input type="radio" name="q4" value="Fetish" onchange="nextQuestion(5)"> Sensory play and specific desires</label>
+    <label><input type="radio" name="q4" value="Vanilla" onchange="nextQuestion(5)"> Soft intimacy and emotional connection</label>
+    <button class="back-button" onclick="goBack(4)">← Go Back</button>
+  </div>
+
+  <div id="question5" class="question"> <p>🌗 What tags resonate with your character?</p> <label><input type="checkbox" name="q5" value="Dominant"> Dominant</label> <label><input type="checkbox" name="q5" value="Healing"> Healing</label> <label><input type="checkbox" name="q5" value="Magical"> Magical</label> <label><input type="checkbox" name="q5" value="Horror"> Horror</label> <label><input type="checkbox" name="q5" value="Female Pov"> Female POV</label> <label><input type="checkbox" name="q5" value="Male Pov"> Male POV</label> <label><input type="checkbox" name="q5" value="Any Pov"> Any POV</label> <label><input type="checkbox" name="q5" value="Genderless"> Genderless</label> <label><input type="checkbox" name="q5" value="Fantasy"> Fantasy</label> <label><input type="checkbox" name="q5" value="Sci-Fi"> Sci-Fi</label> <label><input type="checkbox" name="q5" value="Fairytale"> Fairytale</label> <label><input type="checkbox" name="q5" value="Historical"> Historical</label> <label><input type="checkbox" name="q5" value="BDSM"> BDSM</label> <label><input type="checkbox" name="q5" value="CNC"> CNC</label> <label><input type="checkbox" name="q5" value="Fetish"> Fetish</label> <label><input type="checkbox" name="q5" value="Vanilla"> Vanilla</label> <label><input type="checkbox" name="q5" value="Elf"> Elf</label> <label><input type="checkbox" name="q5" value="Monster Girl"> Monster Girl</label> <label><input type="checkbox" name="q5" value="Femboy"> Femboy</label> <label><input type="checkbox" name="q5" value="Yandere"> Yandere</label> <button class="ritual-button" onclick="showTags()">Reveal Tags</button> </div> <div id="tagResults"> <h3>🔮 Suggested RP Tags:</h3> <p id="tagOutput"></p> </div>
+
+<div id="question6" class="question">
+  <p>🌕 What name shall we inscribe in the archives?</p>
+  <input type="text" id="studentNameInput" placeholder="Enter your name" />
+  <button class="ritual-button" onclick="submitRitual()">Complete Ritual</button>
+  <button class="back-button" onclick="goBack(6)">← Go Back</button>
+</div>
+
+<script>
+  // 🔥 Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBIIwNfOYToo9yScFjdzDEWRXOHmT4hQk8",
+    authDomain: "world-of-lunaria.firebaseapp.com",
+    projectId: "world-of-lunaria",
+    storageBucket: "world-of-lunaria.appspot.com",
+    messagingSenderId: "933814875714",
+    appId: "1:933814875714:web:24fa76dfe36fcc77421fdb",
+    measurementId: "G-1GZM3MJQL7"
+  };
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // 🌟 Ritual State
+  const totalQuestions = 6;
+  let selectedTags = [];
+  let selectedAnswers = {};
+
+  // 🧭 Show Initial Question
+  function showQuestion(num) {
+    const question = document.getElementById('question' + num);
+    if (question) {
+      question.style.display = 'block';
+      setTimeout(() => question.classList.add('show'), 50);
+      updateProgress(num);
+    }
+  }
+
+  // ➡️ Move to Next Question
+  function nextQuestion(next) {
+    const current = next - 1;
+    const selected = document.querySelector(`input[name="q${current}"]:checked`);
+    if (selected) {
+      selectedAnswers["q" + current] = selected.value;
+
+      const currentQuestion = document.getElementById('question' + current);
+      const nextQuestionEl = document.getElementById('question' + next);
+
+      if (currentQuestion) {
+        currentQuestion.classList.remove('show');
+        currentQuestion.classList.add('fade-out');
+        setTimeout(() => {
+          currentQuestion.style.display = 'none';
+          currentQuestion.classList.remove('fade-out');
+        }, 400);
+      }
+
+      if (nextQuestionEl) {
+        nextQuestionEl.style.display = 'block';
+        setTimeout(() => nextQuestionEl.classList.add('show'), 50);
+      }
+
+      updateProgress(next);
+    }
+  }
+
+  // 🔙 Go Back to Previous Question
+  function goBack(current) {
+    const prev = current - 1;
+    const currentQuestion = document.getElementById('question' + current);
+    const prevQuestion = document.getElementById('question' + prev);
+
+    if (currentQuestion) {
+      currentQuestion.classList.remove('show');
+      currentQuestion.classList.add('fade-out');
+      setTimeout(() => {
+        currentQuestion.style.display = 'none';
+        currentQuestion.classList.remove('fade-out');
+      }, 400);
+    }
+
+    if (prevQuestion) {
+      prevQuestion.style.display = 'block';
+      setTimeout(() => prevQuestion.classList.add('show'), 50);
+    }
+
+    updateProgress(prev);
+  }
+
+  // 📊 Update Progress Bar
+  function updateProgress(step) {
+    const percent = (step / totalQuestions) * 100;
+    const progressFill = document.getElementById('progressFill');
+    if (progressFill) {
+      progressFill.style.width = percent + '%';
+    }
+  }
+
+  // 🧙 Reveal Tags & Advance to Name Input
+  function showTags() {
+    const checkboxes = document.querySelectorAll('input[name="q5"]:checked');
+    selectedTags = Array.from(checkboxes).map(cb => cb.value);
+    selectedAnswers["q5"] = selectedTags;
+
+    const question5 = document.getElementById('question5');
+    question5.classList.remove('show');
+    question5.classList.add('fade-out');
+
+    setTimeout(() => {
+      question5.style.display = 'none';
+      question5.classList.remove('fade-out');
+
+      const question6 = document.getElementById('question6');
+      question6.style.display = 'block';
+      setTimeout(() => question6.classList.add('show'), 50);
+
+      updateProgress(6);
+    }, 400);
+  }
+
+  // 📝 Submit Ritual Data
+  function submitRitual() {
+    const name = document.getElementById('studentNameInput').value.trim();
+    if (!name) {
+      alert("Please enter your name to complete the ritual.");
+      return;
+    }
+
+    selectedAnswers["q6"] = name;
+
+    const allPossibleTags = [
+      "Dominant", "Healing", "Magical", "Horror",
+      "Female Pov", "Male Pov", "Any Pov", "Genderless",
+      "Fantasy", "Sci-Fi", "Fairytale", "Historical",
+      "BDSM", "CNC", "Fetish", "Vanilla",
+      "Elf", "Monster Girl", "Femboy", "Yandere"
+    ];
+
+    const tagMap = {};
+    allPossibleTags.forEach(tag => {
+      tagMap[tag] = selectedTags.includes(tag);
+    });
+
+    db.collection('students').doc(name).set({
+      name: name,
+      answers: selectedAnswers,
+      tags: tagMap,
+      timestamp: firebase.firestore.FieldValue.serverTimestamp()
+    })
+    .then(() => {
+      console.log('Student ritual saved');
+      window.location.href = 'zonehome.html';
+    })
+    .catch(err => {
+      console.error('Error saving ritual:', err);
+      alert("Something went wrong saving your ritual. Try again?");
+    });
+  }
+</script>

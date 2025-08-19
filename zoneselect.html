@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lunaria Zone Selector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Cinzel Decorative', serif;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      gap: 2rem;
+      padding: 1rem;
+      box-sizing: border-box;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .sidebar-left, .sidebar-right {
+      width: 340px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.05);
+      overflow-y: auto;
+    }
+
+    .sidebar-left {
+      border-right: 2px solid #6a4f91;
+    }
+
+    .sidebar-right {
+      text-align: center;
+      border-left: 2px solid #6a4f91;
+    }
+
+    .sidebar-left h2, .sidebar-right h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #cbb4ff;
+    }
+
+    .zone-lore {
+      margin-bottom: 1.5rem;
+    }
+
+    .zone-lore span {
+      display: block;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #a88bff;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-right button {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #6a4f91;
+      color: white;
+      cursor: pointer;
+    }
+
+    .sidebar-right button:hover {
+      background-color: #8b6bbf;
+    }
+
+    .map-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-image {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-left">
+      <h2>🌍 Zone Lore</h2>
+
+      <div class="zone-lore">
+        <span>Verdelune</span>
+        A vast sweep of emerald plains kissed by moonlight, where silver-lit vines coil through groves of bioluminescent flora. The air carries the hum of unseen wings, and the ground whispers with hidden roots older than memory. It is said that when the twin moons align, the grasses themselves sing.
+      </div>
+      <div class="zone-lore">
+        <span>Glacien Reach</span>
+        A kingdom of glassy cliffs and endless frost, where the horizon bleeds into the sky in sheets of pale sapphire. Frozen rivers lie like veins beneath the ice, carrying a silent, steady heartbeat through the land. The wind here is cruel and clear, a voice that strips illusions bare.
+      </div>
+      <div class="zone-lore">
+        <span>Solara Expanse</span>
+        Blinding deserts of radiant gold where sunfire never wanes. The sands shimmer as if each grain remembers the star that birthed it. Oases are rare and shifting, marked by crystalline growths that bloom with light at dawn. Here, one walks not only against the heat, but against the weight of revelation.
+      </div>
+      <div class="zone-lore">
+        <span>Umbra Vale</span>
+        A hollowed valley where shadows gather thicker than air. Mists cling low, veiling labyrinthine paths that lead deeper than they should. Lanterns never last long here, their flames devoured by a darkness that feels alive. In whispered legend, this is where the night itself comes to drink.
+      </div>
+      <div class="zone-lore">
+        <span>Ashenfold</span>
+        Charred hills rolling under a sky forever tinged with smoke. The earth still exhales embers from wounds long cooled yet never healed. Bones of forests rise blackened, jagged against the horizon, and in their silence, a strange beauty lingers—resilient, defiant, eternal.
+      </div>
+      <div class="zone-lore">
+        <span>Thistlewood</span>
+        An endless, tangled wood where thorned trees grow tall and close, their canopies weaving a twilight of green and violet. Flowers bloom sharp as teeth, their fragrance both sweet and perilous. Travelers say the paths shift of their own will, leading not where you intend, but where the forest decides.
+      </div>
+      <div class="zone-lore">
+        <span>Abyssora</span>
+        Beneath the tide lies a kingdom of sapphire silence, where coral spires rise like cathedrals and currents carry the songs of leviathans. Abyssora is lit by ghostlight drifting from abyssal vents and schools of silverfish that shimmer like falling stars. Here, the sea forgets the surface, and those who descend too deep often forget themselves as well.
+      </div>
+      <div class="zone-lore">
+        <span>Noctem Hollow</span>
+        A realm of crooked manors and skeletal orchards, where the air tastes of iron and incense. Shadows wander untethered, and voices murmur from doorways that do not exist by daylight. Time itself frays at the edges here; clocks run backward, and mirrors reflect lives never lived. The Hollow does not haunt—it hungers.
+      </div>
+      <div class="zone-lore">
+        <span>Neonexus</span>
+        A sprawling city of eternal dusk, veins of neon cutting through towers of steel and glass. Rain falls in a steady rhythm, carrying reflections of glowing sigils etched into the very infrastructure. Here, magic is wired into circuitry, and every heartbeat is echoed by the pulse of a machine. In Neonexus, dreams are bartered as currency, and even the stars have been replaced by artificial light.
+      </div>
+    </div>
+
+    <div class="map-container">
+      <img src="https://i.gyazo.com/0449650b8a02f832c507de73836f8537.jpg" alt="Map of Lunaria" class="map-image">
+    </div>
+
+    <div class="sidebar-right">
+      <h3>🧪 Begin Your Journey</h3>
+      <p>Take the placement test to discover your affinity and unlock your starting zone.</p>
+      <button onclick="window.location.href='placementtest.html'">Start Test</button>
+
+    </div>
+  </div>
+
+  <script>
+    function zoneClick(zoneName) {
+      alert(`Zone "${zoneName}" is currently locked. Complete your trial to unlock it.`);
+    }
+
+  function startPlacement() {
+    window.location.href = 'placementtest.html';
+  }
+
+  </script>
+</body>
+</html>
